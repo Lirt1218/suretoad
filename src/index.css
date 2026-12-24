@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: "Inter", "JetBrains Mono", "Noto Sans SC", system-ui, sans-serif;
+  --font-body: "Inter", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-mario: "Press Start 2P", "JetBrains Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #0e0d18;
+  color: #f4efe6;
+  font-family: var(--font-body);
+  user-select: none;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.pixel-canvas {
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.game-panel {
+  background: rgba(16, 15, 28, 0.9);
+  border: 1px solid rgba(217, 174, 110, 0.28);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(8px);
+}
+
+.game-btn-primary {
+  background: linear-gradient(180deg, #e2a44c 0%, #c07428 100%);
+  color: #18100a;
+  border: 1px solid #f5cb86;
+  box-shadow: 0 4px 18px rgba(212, 134, 48, 0.35), inset 0 1px 0 rgba(255, 240, 210, 0.6);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease;
+}
+
+.game-btn-primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.game-btn-primary:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.game-btn-secondary {
+  background: rgba(34, 31, 52, 0.85);
+  color: #f2e8d5;
+  border: 1px solid rgba(217, 174, 110, 0.32);
+  transition: background-color 140ms ease, border-color 140ms ease, transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.game-btn-secondary:hover {
+  background: rgba(52, 46, 76, 0.92);
+  border-color: rgba(235, 193, 126, 0.62);
+}
+
+.game-btn-secondary:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.game-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.game-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.game-scroll::-webkit-scrollbar-thumb {
+  background: rgba(217, 174, 110, 0.35);
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-btn-primary,
+  .game-btn-secondary {
+    transition: none;
+  }
+}
+
+@keyframes ember-float {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.title-emblem {
+  animation: ember-float 3.8s ease-in-out infinite;
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.85), 0 0 22px rgba(230, 146, 62, 0.45);
+}
+
+.game-btn-crimson {
+  background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
+  color: #fef2f2;
+  border: 1px solid #f87171;
+  box-shadow: 0 4px 20px rgba(220, 38, 38, 0.45), inset 0 1px 0 rgba(254, 202, 202, 0.45);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease;
+}
+
+.game-btn-crimson:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+.game-btn-crimson:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.mario-title-plaque {
+  background: linear-gradient(180deg, #c84c0c 0%, #9e3204 100%);
+  border: 4px solid #160c08;
+  box-shadow:
+    inset 0 4px 0 #f8a060,
+    inset 0 -4px 0 #5c1c02,
+    0 10px 0 rgba(0, 0, 0, 0.72),
+    0 18px 40px rgba(0, 0, 0, 0.65);
+  position: relative;
+}
+
+.mario-title-bolt {
+  width: 9px;
+  height: 9px;
+  background: #160c08;
+  box-shadow: inset 1.5px 1.5px 0 #f8a060;
+  border-radius: 1px;
+}
+
+.mario-title-text {
+  font-family: var(--font-mario);
+  letter-spacing: 0.04em;
+  line-height: 1.28;
+  animation: ember-float 3.2s ease-in-out infinite;
+}
+
+.mario-letter {
+  display: inline-block;
+  -webkit-text-stroke: 2px #140b06;
+  text-shadow:
+    0 4px 0 #140b06,
+    2px 4px 0 #140b06,
+    -2px 4px 0 #140b06,
+    0 6px 14px rgba(0, 0, 0, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title-emblem,
+  .mario-title-text,
+  .game-btn-crimson {
+    animation: none;
+    transition: none;
+  }
+}

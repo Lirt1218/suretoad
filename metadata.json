@@ -1,0 +1,6 @@
+{
+  "name": "烬刃纪元 - Emberblade",
+  "description": "原创2D横版像素动作冒险游戏：三段连击、双特殊技、多层视差古迹、智能敌人与多阶段Boss战、装备收集与存档系统。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
